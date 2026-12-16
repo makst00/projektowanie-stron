@@ -294,3 +294,54 @@ footer {
     text-align: left;
     border-bottom: 1px solid var(--kolor-obramowanie);
 }
+
+/* MENU PIONOWE PO PRAWEJ STRONIE LOGO */
+@media screen and (max-width: 768px) {
+
+    header {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        align-items: flex-start;
+    }
+
+    .logo-link {
+        flex: 0 1 auto;
+    }
+
+    header nav {
+        flex: 0 1 200px;
+        min-width: 0;
+    }
+
+    .menu {
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        gap: 5px;
+        width: 100%;
+    }
+
+    .menu li {
+        width: 100%;
+    }
+
+    .menu a {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-height: 30px;
+        padding: 5px 10px;
+        background-color: var(--kolor-akcent);
+        color: var(--kolor-tekst);
+        border-radius: var(--promien-maly);
+    }
+
+    .menu a:hover,
+    .menu a:focus {
+        background-color: var(--kolor-glowny);
+        color: var(--kolor-tekst-jasny);
+    }
+}
