@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<!-- ^ deklaracja dokumentu w standardzie html5 -->
+
+<!-- otwarcie html i deklaracja języka -->
+<html lang="pl">
+<!-- Element główny dokumentu HTML; atrybut lang określa język strony jako polski. -->
+
+<head>
+    <!-- Sekcja head zawiera metadane i informacje konfiguracyjne strony. -->
+    <meta charset="UTF-8">
+    <!-- Ustawia kodowanie znaków na UTF-8, aby poprawnie wyświetlać polskie znaki. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Dopasowuje szerokość strony do ekranu urządzenia i ustawia początkowe powiększenie. -->
+    <title>Sklep komputerowy</title>
+    <!-- Ustawia tytuł widoczny na karcie przeglądarki. -->
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+<!-- Zamyka sekcję metadanych dokumentu. -->
+
+<body>
+    <div class="container">
+        <!-- inline css - tego generalnie nie robimy -->
+        <header>
+            <img src="img/logo.jpg" alt="Logo Sklepu komputerowego" width="200" height="200">
+            <nav>
+                <ul class="menu">
+                    <li><a href="index.html">Strona główna</a></li>
+                    <li><a href="procesory.html">Procesory</a></li>
+                    <li><a href="pamieci.html">Pamięci RAM</a></li>
+                    <li><a href="dyski.html">Dyski twarde</a></li>
+                    <li><a href="monitory.html">Monitory</a></li>
+                    <li><a href="klawiatury.html">Klawiatury</a></li>
+                </ul>
+            </nav>
+        </header>
+        <main>
+            <!-- action i method mają znaczenie tylko dla jezyka PHP -->
+            <form action="skrypt.php" method="get">
+                <!-- labelka jako prawidłowy opis pola -->
+                <label for="imie">Imię:</label>
+                <!-- type zawsze, name tylko jeśli używamy PHP -->
+                <input type="text" id="imie" name="imie" placeholder="Michał" required minlength="2" maxlength="50"><br>
+                <fieldset>
+                    <legend>Dane do logowania</legend>
+                    <!-- pole typu email -->
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" value="jan@kowalski.pl" autocomplete="email"><br>
+                    <!-- pole na hasło -->
+                    <label for="haslo">Hasło:</label>
+                    <input type="password" id="haslo" name="haslo"><br>
+                </fieldset>
+                <!-- pole numeryczne -->
+                <label for="wiek">Wiek:</label>
+                <input type="number" id="wiek" name="wiek" min="18" max="100" step="0.5"><br>
+                <!-- pole typu numer telefonu -->
+                <label for="telefon">Telefon:</label>
+                <input type="tel" id="telefon" name="telefon" pattern="[+][0-9]{2} [0-9]{3}-[0-9]{3}-[0-9]{3}"
+                    title="Format: +48 123-456-789"><br>
+
+                <!-- pole data / czas -->
+                <label for="termin">Termin:</label>
+                <input type="date" id="termin" name="termin" min="2026-01-01" max="2026-12-31"><br>
+                <!--pole wieloliniowe-->
+                <textarea name="wiadomosc" rows="6" cols="40"></textarea><br>
+                <!-- pole wyboru typu radio -->
+                <input type="radio" name="plec" value="M" checked> Mężczyzna
+                <input type="radio" name="plec" value="K"> Kobieta
+                <!-- checkbox -->
+                <label>
+                    <input type="checkbox" name="zgodaReklamowa" value="tak"> Wyrażam zgodę na reklamy
+                </label>
+                <!-- <input type="checkbox" name="zgodaReklamowa" value="tak"> Wyrażam zgodę na reklamy -->
+                <input type="checkbox" name="zgodaRegulamin" value="tak" required> Akceptuję regulamin
+                <!-- lista rozwijana -->
+                <select name="kategoria"> <!-- pod indeksem "kategoria" -->
+                    <option value="" disabled selected>Wybierz kategorię</option> <!-- skrypt widzi brak wyboru -->
+
+                    <option value="elektronika">Elektronika</option> <!-- skrypt widzi elekronika -->
+                    <optgroup label="Odzież">
+                        <option value="spodnie">Spodnie</option> <!-- skrypt widzi spodnie -->
+                        <option value="koszula">Koszula</option> <!-- skrypt widzi koszula -->
+                        <option value="bluza">Bluza</option> <!-- skrypt widzi bluza -->
+                    </optgroup>
+                    <option value="ksiazki">Książki</option> <!-- skrypt widzi ksiazki -->
+                </select>
+                <!-- przycisk submit -->
+                <input type="submit" value="Wyślij">
+                <!-- alternatywny przycisk submit -->
+                <button type="submit">Wyślij</button>
+            </form>
+        </main>
+        <footer>
+            <div>
+                <h3>Adres</h3>
+                <p>ul. Komputerowa 3/4<br>
+                    00-000 Miasto
+                </p>
+            </div>
+
+            <div>
+                <h3>Kontakt</h3>
+
+                <p>Email: kontakt@sklep.pl</p>
+                <p>Telefon: 123-456-789</p>
+            </div>
+            <div>
+                <h3>Godziny otwarcia</h3>
+                <!-- tabelka z godzinami otwarcia -->
+                <table>
+                    <tr>
+                        <th>Dzień</th>
+                        <th>Godziny otwarcia</th>
+                    </tr>
+                    <tr>
+                        <td>Poniedziałek</td>
+                        <td>09:00 - 17:00</td>
+                    </tr>
+                    <tr>
+                        <td>Wtorek</td>
+                        <td>09:00 - 17:00</td>
+                    </tr>
+                    <tr>
+                        <td>Środa</td>
+                        <td>09:00 - 17:00</td>
+                    </tr>
+                    <tr>
+                        <td>Czwartek</td>
+                        <td>09:00 - 17:00</td>
+                    </tr>
+                    <tr>
+                        <td>Piątek</td>
+                        <td>09:00 - 17:00</td>
+                    </tr>
+                    <tr>
+                        <td>Sobota</td>
+                        <td>10:00 - 14:00</td>
+                    </tr>
+                    <tr>
+                        <td>Niedziela</td>
+                        <td>Nieczynne</td>
+                    </tr>
+                </table>
+            </div>
+
+        </footer>
+
+    </div> <!-- zamyka kontener -->
+</body>
+<!-- Zamyka sekcję widocznej treści strony. -->
+
+</html>
+<!-- Zamyka cały dokument HTML. -->

@@ -1,0 +1,296 @@
+:root {
+    --kolor-glowny: #0056b3;
+    --kolor-glowny-ciemny: #003d80;
+    --kolor-akcent: #f4f6f9;
+    --kolor-tekst: #212529;
+    --kolor-tekst-jasny: #ffffff;
+    --kolor-tlo: #ffffff;
+    --kolor-obramowanie: #ced4da;
+
+    --odstep-maly: 10px;
+    --odstep-sredni: 20px;
+    --odstep-duzy: 40px;
+
+    --promien-maly: 4px;
+    --promien-duzy: 8px;
+
+    --cien-maly: 0 2px 4px rgba(0, 0, 0, 0.08);
+    --cien-duzy: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    background-color: var(--kolor-akcent);
+    color: var(--kolor-tekst);
+}
+
+h1 {
+    margin: 0 0 var(--odstep-sredni);
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--kolor-glowny);
+}
+
+h2 {
+    margin: 0 0 var(--odstep-sredni);
+    font-size: 1.8rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+h3 {
+    margin: 0 0 var(--odstep-maly);
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+p {
+    margin: 0;
+}
+
+a {
+    color: var(--kolor-glowny);
+    text-decoration: none;
+}
+
+.container {
+    display: grid;
+    grid-template-areas:
+        "header"
+        "main"
+        "footer";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    gap: var(--odstep-sredni);
+    min-height: 100vh;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--odstep-sredni);
+}
+
+header {
+    grid-area: header;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--odstep-sredni);
+    padding: var(--odstep-sredni);
+    background-color: var(--kolor-tlo);
+    border-radius: var(--promien-duzy);
+    box-shadow: var(--cien-maly);
+}
+
+.logo-link {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--kolor-glowny);
+}
+
+.logo-link:hover,
+.logo-link:focus {
+    color: var(--kolor-glowny-ciemny);
+    outline: 2px solid var(--kolor-glowny);
+    outline-offset: 2px;
+    border-radius: var(--promien-maly);
+}
+
+header nav {
+    flex: 1 1 540px;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--odstep-maly);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.menu a {
+    display: inline-block;
+    padding: var(--odstep-maly);
+    color: var(--kolor-tekst);
+    border-radius: var(--promien-maly);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.menu a:hover,
+.menu a:focus {
+    background-color: var(--kolor-glowny);
+    color: var(--kolor-tekst-jasny);
+    outline: 2px solid var(--kolor-glowny-ciemny);
+    outline-offset: 1px;
+}
+
+.szukaj-item {
+    flex: 1 1 180px;
+}
+
+.szukaj-item input {
+    width: 100%;
+    min-width: 0;
+    padding: var(--odstep-maly);
+    font: inherit;
+    color: var(--kolor-tekst);
+    background-color: var(--kolor-tlo);
+    border: 1px solid var(--kolor-obramowanie);
+    border-radius: var(--promien-maly);
+}
+
+main {
+    grid-area: main;
+    display: grid;
+    gap: var(--odstep-duzy);
+    align-content: start;
+    padding: var(--odstep-duzy);
+    background-color: var(--kolor-tlo);
+    border-radius: var(--promien-duzy);
+    box-shadow: var(--cien-maly);
+}
+
+main > section {
+    display: grid;
+    gap: var(--odstep-sredni);
+}
+
+.hero p {
+    font-size: 1.125rem;
+}
+
+.karty-produktow {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--odstep-sredni);
+}
+
+.karta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--odstep-sredni);
+    min-width: 0;
+    padding: var(--odstep-sredni);
+    background-color: var(--kolor-tlo);
+    border: 1px solid var(--kolor-obramowanie);
+    border-radius: var(--promien-duzy);
+    box-shadow: var(--cien-maly);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.karta:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--cien-duzy);
+}
+
+.karta img {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: var(--promien-maly);
+}
+
+.karta-tresc {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: var(--odstep-maly);
+}
+
+.karta-dol {
+    display: flex;
+    flex-direction: column;
+    gap: var(--odstep-maly);
+    margin-top: auto;
+    padding-top: var(--odstep-maly);
+}
+
+.cena {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--kolor-glowny);
+}
+
+.przycisk-szczegoly {
+    align-self: flex-start;
+    padding: var(--odstep-maly) var(--odstep-sredni);
+    background-color: var(--kolor-glowny);
+    color: var(--kolor-tekst-jasny);
+    border-radius: var(--promien-maly);
+    transition: background-color 0.2s;
+}
+
+.przycisk-szczegoly:hover,
+.przycisk-szczegoly:focus {
+    background-color: var(--kolor-glowny-ciemny);
+    outline: 2px solid var(--kolor-glowny-ciemny);
+    outline-offset: 2px;
+}
+
+.kategorie-lista {
+    display: grid;
+    gap: var(--odstep-maly);
+    margin: 0;
+    padding-left: var(--odstep-sredni);
+}
+
+.kategorie-lista ul {
+    margin-top: var(--odstep-maly);
+}
+
+.kategorie-lista a:hover,
+.kategorie-lista a:focus {
+    text-decoration: underline;
+    outline: 2px solid var(--kolor-glowny);
+    outline-offset: 2px;
+    border-radius: var(--promien-maly);
+}
+
+.dlugi-tekst {
+    max-width: 75ch;
+}
+
+footer {
+    grid-area: footer;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--odstep-duzy);
+    padding: var(--odstep-duzy);
+    background-color: var(--kolor-tlo);
+    border-radius: var(--promien-duzy);
+    box-shadow: var(--cien-maly);
+}
+
+.stopka-kolumna {
+    display: flex;
+    flex-direction: column;
+    gap: var(--odstep-maly);
+    flex: 1 1 220px;
+    min-width: 0;
+}
+
+.godziny-pracy {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.godziny-pracy th,
+.godziny-pracy td {
+    padding: var(--odstep-maly);
+    text-align: left;
+    border-bottom: 1px solid var(--kolor-obramowanie);
+}
